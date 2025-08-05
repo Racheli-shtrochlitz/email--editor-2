@@ -12,6 +12,13 @@ if (fs.existsSync(DB_FILE)) {
   storage = JSON.parse(fs.readFileSync(DB_FILE));
 }
 
+app.use((req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', 'https://cdn.ampproject.org');
+    res.setHeader('AMP-Access-Control-Allow-Source-Origin', 'https://email-editor-2.onrender.com');
+    res.setHeader('Access-Control-Expose-Headers', 'AMP-Access-Control-Allow-Source-Origin');
+    next();
+  });  
+
 app.get('/api/message/:id', (req, res) => {
   const id = req.params.id;
   const message = storage[id];
