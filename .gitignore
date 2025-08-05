@@ -1,0 +1,10 @@
+# תיקיית התלויות של Node.js
+node_modules/
+
+# IDEs וכלים
+.vscode/
+.idea/
+
+# קבצים זמניים
+.DS_Store
+Thumbs.db
